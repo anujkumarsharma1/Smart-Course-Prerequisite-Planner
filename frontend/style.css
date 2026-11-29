@@ -742,6 +742,13 @@ footer small a:hover {
     background: #dfd2ff;
 }
 
+a.admin-login-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
 .auth-message {
     color: #6b4caf;
     margin-top: 10px;
