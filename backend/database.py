@@ -157,10 +157,10 @@ def set_progress(user_id, course_ids):
             _sql("DELETE FROM user_progress WHERE user_id = ?"),
             (user_id,)
         )
-        if unique_ids:
-            connection.executemany(
+        for course_id in unique_ids:
+            connection.execute(
                 _sql("INSERT INTO user_progress (user_id, course_id) VALUES (?, ?)"),
-                [(user_id, course_id) for course_id in unique_ids]
+                (user_id, course_id)
             )
         connection.commit()
     finally:
