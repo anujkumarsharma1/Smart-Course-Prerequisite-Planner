@@ -2,6 +2,12 @@
 
 Pathwise is a course-prerequisite planner. It stores a directed course graph, computes a valid learning order, and builds a prerequisite path for a chosen target course. A small FastAPI backend serves the existing HTML/CSS/JS frontend and stores accounts plus completed-course progress in SQLite.
 
+## Live demo
+
+https://pathwise-7ah6.onrender.com
+
+Hosted as a free Render web service. The first request after idle time can take a short while to wake the instance. SQLite is stored on the instance filesystem and is reset on a new deploy.
+
 ## Stack
 
 - Frontend: static HTML, CSS, and JavaScript (`frontend/`)
