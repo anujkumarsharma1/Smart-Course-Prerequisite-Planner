@@ -43,5 +43,11 @@ The frontend is served from the same origin as the API, so no separate static se
 | POST | `/login` | Log in and return the user record |
 | GET | `/progress/{user_id}` | Load completed courses for a user |
 | POST | `/progress/{user_id}` | Save `{ "completed_courses": ["id", ...] }` |
+| GET | `/admin.html` | Teacher admin page |
+| GET | `/admin/users` | Registered users (requires `X-Admin-Password`) |
 
-Logged-in progress is stored in SQLite. Guests keep progress in `localStorage` only.
+Logged-in users are stored in SQLite locally, or in PostgreSQL when `DATABASE_URL` is set (used on Render). Guests keep progress in `localStorage` only.
+
+## Teacher admin
+
+Open [/admin.html](https://pathwise-7ah6.onrender.com/admin.html) and enter the admin password to see who has registered and logged in. The page calls `GET /admin/users` with the `X-Admin-Password` header. The password is the `ADMIN_PASSWORD` environment variable (not stored in this repository).

@@ -1,8 +1,10 @@
-from fastapi import APIRouter, HTTPException
+import os
+
+from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, EmailStr
 from passlib.context import CryptContext
 
-from database import create_user, get_user_by_email
+from database import create_user, get_user_by_email, list_users_for_admin, record_login
 
 router = APIRouter()
 
@@ -67,7 +69,22 @@ def login(data: LoginData):
             detail="Invalid email or password"
         )
 
+    record_login(user["id"])
+
     return {
         "message": "Login successful",
         "user": user_payload(user)
     }
+
+
+@router.get("/admin/users")
+def admin_users(x_admin_password: str | None = Header(default=None)):
+    expected = os.getenv("ADMIN_PASSWORD", "").strip()
+
+    if not expected or x_admin_password != expected:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid admin password"
+        )
+
+    return {"users": list_users_for_admin()}

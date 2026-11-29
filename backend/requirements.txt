@@ -3,3 +3,4 @@ uvicorn
 passlib
 email-validator
 pydantic[email]
+psycopg[binary]
