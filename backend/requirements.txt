@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+passlib
+email-validator
+pydantic[email]
